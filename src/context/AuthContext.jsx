@@ -39,6 +39,14 @@ export const AuthProvider = ({ children }) => {
     return data.user;
   };
 
+  const register = async (accountDetails) => {
+    const { data } = await api.post('/auth/register', accountDetails);
+    localStorage.setItem('myconnect_token', data.token);
+    setToken(data.token);
+    setUser(data.user);
+    return data.user;
+  };
+
   const logout = async () => {
     try {
       await api.post('/auth/logout');
@@ -62,6 +70,7 @@ export const AuthProvider = ({ children }) => {
         loading,
         isAuthenticated: Boolean(user && token),
         login,
+        register,
         logout,
         refreshMe: fetchMe,
         hasRole,
